@@ -327,4 +327,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderizarPregunta();
+
+    // Menú desplegable en versión móvil
+    const btnMenuMovil = document.getElementById('btn-menu-movil');
+    const menuMovil = document.getElementById('menu-movil-desplegable');
+
+    if (btnMenuMovil && menuMovil) {
+        btnMenuMovil.addEventListener('click', () => {
+            const abierto = btnMenuMovil.getAttribute('aria-expanded') === 'true';
+            btnMenuMovil.setAttribute('aria-expanded', String(!abierto));
+            menuMovil.hidden = abierto;
+        });
+
+        menuMovil.querySelectorAll('a[data-vista]').forEach((enlace) => {
+            enlace.addEventListener('click', () => {
+                btnMenuMovil.setAttribute('aria-expanded', 'false');
+                menuMovil.hidden = true;
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !menuMovil.hidden) {
+                btnMenuMovil.setAttribute('aria-expanded', 'false');
+                menuMovil.hidden = true;
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1080 && !menuMovil.hidden) {
+                btnMenuMovil.setAttribute('aria-expanded', 'false');
+                menuMovil.hidden = true;
+            }
+        });
+    }
 });

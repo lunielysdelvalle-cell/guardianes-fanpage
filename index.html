@@ -35,7 +35,7 @@
 
             <div class="nav-actions">
                 <button class="boton-nieve" id="toggle-nieve" type="button" aria-pressed="true" title="Activar o pausar nieve mágica">
-                    <span aria-hidden="true">❄</span> Nieve
+                    <span aria-hidden="true">❄</span> <span class="texto-nieve-btn">Nieve</span>
                 </button>
 
                 <form class="buscador" role="search" id="form-busqueda">
@@ -48,7 +48,22 @@
                         </svg>
                     </button>
                 </form>
+
+                <button class="btn-menu-movil" id="btn-menu-movil" type="button" aria-expanded="false" aria-controls="menu-movil-desplegable" aria-label="Abrir menú de navegación">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
+        </div>
+
+        <div class="menu-movil" id="menu-movil-desplegable" hidden>
+            <a href="#inicio" data-vista="inicio">Inicio</a>
+            <a href="#historia" data-vista="historia">Historia</a>
+            <a href="#personajes" data-vista="personajes">Personajes</a>
+            <a href="#aventura" data-vista="aventura">La Película</a>
+            <a href="#quiz" data-vista="quiz">Test Guardián</a>
+            <a href="#galeria" data-vista="galeria">Galería</a>
         </div>
     </header>
 
