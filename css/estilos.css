@@ -1379,7 +1379,7 @@ body {
     }
 
     .hero-bg-img {
-        object-position: 50% 22%;
+        object-position: 50% 14%;
     }
 
     .hero-vignette {
@@ -1567,8 +1567,8 @@ body {
     }
 
     .hero-bg-img {
-        object-position: 50% 22%;
-        transform: scale(1.02);
+        object-position: 50% 14%;
+        transform: none;
     }
 
     .hero-content {
